@@ -23,10 +23,10 @@ export default function DesktopNav({
               isDarkHeader
                 ? isActive
                   ? "text-white/95"
-                  : "text-white/60 hover:text-white/90"
+                  : "text-white/65 hover:text-white/95"
                 : isActive
-                ? "text-neutral-950/90"
-                : "text-neutral-950/55 hover:text-neutral-950/90"
+                ? "text-neutral-950"
+                : "text-neutral-600 hover:text-neutral-950"
             )}
           >
             {item.label}

@@ -14,7 +14,7 @@ export function getBaseSchemas() {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/roas.svg`,
+        url: `${siteConfig.url}/icon-192.png`,
       },
       image: `${siteConfig.url}/og-image.png`,
       description: siteConfig.description,
