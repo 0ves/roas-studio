@@ -1,136 +1,134 @@
 ---
 import Button from "../ui/Button.astro";
+import { creators } from "./data";
 ---
 
-<section class="relative overflow-hidden pt-40 pb-28">
+<section class="bg-grain-dark relative overflow-hidden bg-black pt-28 pb-24 text-white lg:pt-36 lg:pb-28">
 
-  <!-- Background Glow -->
-
-  <div class="absolute inset-0 -z-10">
-
+  <!-- Background -->
+  <div class="absolute inset-0 overflow-hidden">
     <div
-      class="absolute left-[8%] top-20 h-[650px] w-[650px] rounded-full blur-[180px]"
+      class="absolute inset-0"
       style="
         background:
-        radial-gradient(
-          circle,
-          rgba(173,255,47,.18),
-          transparent 70%
-        );
+          radial-gradient(circle at 14% 20%, rgba(173,255,47,.22), transparent 38%),
+          radial-gradient(circle at 86% 80%, rgba(25,25,112,.68), transparent 48%),
+          linear-gradient(135deg, #020305 0%, #060912 32%, #0D1535 66%, #151854 100%);
       "
     ></div>
 
     <div
-      class="absolute right-[5%] bottom-0 h-[700px] w-[700px] rounded-full blur-[220px]"
-      style="
-        background:
-        radial-gradient(
-          circle,
-          rgba(25,25,112,.45),
-          transparent 70%
-        );
-      "
+      data-parallax
+      data-parallax-speed="55"
+      class="animate-glow-slow absolute left-[6%] top-12 h-[650px] w-[650px] rounded-full blur-[180px]"
+      style="background: radial-gradient(circle, rgba(173,255,47,.22), transparent 70%);"
     ></div>
 
+    <div
+      data-parallax
+      data-parallax-speed="-55"
+      class="animate-glow-slow absolute right-[4%] bottom-0 h-[700px] w-[700px] rounded-full blur-[220px]"
+      style="background: radial-gradient(circle, rgba(25,25,112,.52), transparent 70%);"
+    ></div>
+
+    <div
+      class="absolute inset-0 opacity-[0.035]"
+      style="
+        background-image:
+          linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+        background-size: 84px 84px;
+      "
+    ></div>
   </div>
 
-  <div class="mx-auto max-w-7xl px-6">
+  <div class="relative z-10 mx-auto max-w-7xl px-6">
 
     <!-- Eyebrow -->
-
     <p
-      class="text-sm font-semibold uppercase tracking-[0.35em] text-[#ADFF2F]"
+      data-hero-stagger
+      class="font-mono inline-flex items-center gap-2.5 rounded-lg border border-[#ADFF2F]/30 bg-[#ADFF2F]/10 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.28em] text-[#ADFF2F]"
     >
+      <span class="h-1.5 w-1.5 rounded-full bg-[#ADFF2F]"></span>
       Influencer Marketing
     </p>
 
     <!-- Heading -->
-
     <h1
-      class="mt-8 max-w-5xl text-6xl font-semibold leading-[0.95] tracking-[-0.05em] text-black md:text-8xl"
+      data-hero-stagger
+      class="font-display mt-8 max-w-5xl text-5xl font-bold leading-[0.94] tracking-[-0.045em] text-white/92 sm:text-6xl md:text-8xl"
     >
       Connect your brand
       <br />
       with creators who
       <br />
-      influence decisions.
+      influence <span class="font-editorial text-[1.12em] text-[#ADFF2F]">decisions.</span>
     </h1>
 
     <!-- Description -->
-
     <p
-      class="mt-10 max-w-2xl text-xl leading-9 text-white/70"
+      data-hero-stagger
+      class="mt-8 max-w-2xl text-lg leading-8 text-white/68 sm:text-xl sm:leading-9"
     >
       We help brands discover, manage and collaborate with
       high-performing creators across Instagram, YouTube,
-      TikTok and LinkedIn to build campaigns that generate
+      and digital communities to build campaigns that generate
       real awareness, trust and sales.
     </p>
 
     <!-- Buttons -->
-
     <div
-      class="mt-14 flex flex-wrap gap-4"
+      data-hero-stagger
+      class="mt-12 flex flex-wrap gap-4"
     >
-
-      <Button href="#contact">
+      <Button
+        href="https://wa.me/919209951814?text=Hi%20ROAS%20STUDIO!%20I%20want%20to%20launch%20an%20influencer%20marketing%20campaign."
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="accent"
+      >
         Start a Campaign
       </Button>
 
-      <Button href="#creators">
+      <Button
+        href="#creators-directory"
+        variant="glass"
+      >
         Explore Creators
       </Button>
-
     </div>
 
     <!-- Stats -->
-
     <div
-      class="mt-20 flex flex-wrap gap-12 border-t border-white/10 pt-10"
+      data-hero-stagger
+      class="mt-16 grid grid-cols-2 gap-8 border-t border-white/12 pt-10 sm:flex sm:flex-wrap sm:gap-16"
     >
-
       <div>
-
-        <h3 class="text-4xl font-semibold text-[#ADFF2F]">
-          50+
+        <h3 class="font-mono text-3xl font-semibold text-[#ADFF2F] sm:text-4xl">
+          {creators.length}+
         </h3>
-
-        <p
-          class="mt-2 text-sm uppercase tracking-[0.25em] text-white/70"
-        >
+        <p class="font-mono mt-2 text-xs font-medium uppercase tracking-[0.24em] text-white/50">
           Verified Creators
         </p>
-
       </div>
 
       <div>
-
-        <h3 class="text-4xl font-semibold text-[#ADFF2F]">
+        <h3 class="font-mono text-3xl font-semibold text-[#ADFF2F] sm:text-4xl">
           5+
         </h3>
-
-        <p
-          class="mt-2 text-sm uppercase tracking-[0.25em] text-white/70"
-        >
+        <p class="font-mono mt-2 text-xs font-medium uppercase tracking-[0.24em] text-white/50">
           Industries
         </p>
-
       </div>
 
       <div>
-
-        <h3 class="text-4xl font-semibold text-[#ADFF2F]">
-          10M+
+        <h3 class="font-mono text-3xl font-semibold text-[#ADFF2F] sm:text-4xl">
+          150M+
         </h3>
-
-        <p
-          class="mt-2 text-sm uppercase tracking-[0.25em] text-white/70"
-        >
-          Audience Reach
+        <p class="font-mono mt-2 text-xs font-medium uppercase tracking-[0.24em] text-white/50">
+          Combined Reach
         </p>
-
       </div>
-
     </div>
 
   </div>

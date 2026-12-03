@@ -1,22 +1,156 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
 import Hero from "../components/influencers/Hero.astro";
 import CreatorCarousel from "../components/influencers/CreatorCarousel.astro";
+import CreatorCard from "../components/influencers/CreatorCard.astro";
+import Footer from "../components/sections/footer.astro";
+import { creators } from "../components/influencers/data";
+import { getInfluencerSchemas } from "../lib/seo";
+
+const categories = [
+  "All",
+  "Fashion & Beauty",
+  "Lifestyle & Food",
+  "Entertainment & Music",
+  "Fitness & Tech",
+];
 ---
 
 <Layout
-  title="Influencer Marketing | RAOS STUDIO"
-  description="Connect your brand with creators that drive real engagement, trust and sales."
+  title="Influencer Marketing & Creator Network | ROAS STUDIO"
+  description="Connect your brand with vetted creators like Aisha Khan (@yourlittlehijabi), Divya Praharaj, and 20+ influencers across fashion, beauty, lifestyle, and tech."
+  ogImage="/images/yourlittlehijabi.webp"
+  ogImageAlt="ROAS STUDIO Influencer Marketing & Creator Network"
+  keywords="influencer marketing agency, Instagram creators, creator network, Aisha Khan, yourlittlehijabi, brand collaborations, Pune"
+  schemas={getInfluencerSchemas()}
 >
-
   <Hero />
 
-  <section
-    id="creators"
-    class="relative"
-  >
-    <CreatorCarousel />
+  <section id="creators" class="relative">
+    <CreatorCarousel showDirectoryLink={false} />
   </section>
-  
+
+  <!-- Full Filterable Creator Directory -->
+  <section
+    id="creators-directory"
+    class="bg-grain-dark relative overflow-hidden bg-neutral-950 py-24 text-white lg:py-28"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-[#ADFF2F]/10 blur-[160px]"
+    ></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-6">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p data-reveal class="font-mono mb-3 inline-flex items-center gap-2 rounded-lg border border-[#ADFF2F]/30 bg-[#ADFF2F]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-[#ADFF2F]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#ADFF2F]"></span>
+            Creator Roster
+          </p>
+          <h2 data-reveal class="font-display text-3xl font-semibold tracking-[-0.04em] text-white/92 sm:text-4xl md:text-5xl">
+            Browse Every Creator in Our <span class="font-editorial text-[1.12em] text-[#ADFF2F]">Network.</span>
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div
+          id="creator-filters"
+          class="flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Filter creators by category"
+        >
+          {
+            categories.map((category, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? "true" : "false"}
+                data-filter={category}
+                class:list={[
+                  "font-mono creator-filter-btn rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] transition-all duration-300",
+                  idx === 0
+                    ? "border-[#ADFF2F] bg-[#ADFF2F] text-black"
+                    : "border-white/15 bg-white/5 text-white/70 hover:border-white/35 hover:text-white/95",
+                ]}
+              >
+                {category}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div
+        id="creator-grid"
+        class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {
+          creators.map((creator) => (
+            <CreatorCard creator={creator} variant="grid" />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Campaign CTA -->
+  <section class="relative overflow-hidden border-t border-white/10 bg-black py-20 text-white">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 lg:flex-row lg:items-center">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.35em] text-[#ADFF2F]">
+          Launch With Us
+        </p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+          Ready to pair your brand with the right creators?
+        </h2>
+        <p class="mt-3 max-w-xl text-base text-white/70">
+          Tell us your target audience, campaign goals, and deliverables—we handle sourcing, scripting, coordination, and reporting.
+        </p>
+      </div>
+
+      <a
+        href="https://wa.me/919209951814?text=Hi%20ROAS%20STUDIO!%20I%20would%20like%20to%20book%20creators%20for%20an%20influencer%20campaign."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ADFF2F] px-7 py-3.5 text-sm font-semibold text-black transition-all duration-300 hover:bg-[#9ae622] hover:scale-[1.02]"
+      >
+        <span>Book a Creator Campaign</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <Footer />
 </Layout>
+
+<script>
+  function initCreatorFilter() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".creator-filter-btn");
+    const cards = document.querySelectorAll<HTMLElement>("#creator-grid [data-creator-card]");
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.filter || "All";
+
+        buttons.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute("aria-selected", String(isActive));
+          b.className = isActive
+            ? "font-mono creator-filter-btn rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] transition-all duration-300 border-[#ADFF2F] bg-[#ADFF2F] text-black"
+            : "font-mono creator-filter-btn rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] transition-all duration-300 border-white/15 bg-white/5 text-white/70 hover:border-white/35 hover:text-white/95";
+        });
+
+        cards.forEach((card) => {
+          const match = selected === "All" || card.dataset.category === selected;
+          card.style.display = match ? "" : "none";
+        });
+      });
+    });
+  }
+
+  initCreatorFilter();
+  document.addEventListener("astro:page-load", initCreatorFilter);
+</script>

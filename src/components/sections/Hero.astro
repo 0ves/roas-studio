@@ -2,205 +2,281 @@
 import Button from "../ui/Button.astro";
 ---
 
-<section class="relative overflow-hidden bg-black text-white">
+<section id="hero-section" class="bg-grain-dark relative overflow-hidden bg-black text-white">
 
-  <!-- ========================================================= -->
   <!-- BACKGROUND -->
-  <!-- ========================================================= -->
-
   <div class="absolute inset-0 overflow-hidden">
-
     <!-- Main Background -->
     <div
       class="absolute inset-0"
       style="
         background:
-          radial-gradient(circle at 12% 18%, rgba(173,255,47,.28), transparent 34%),
-          radial-gradient(circle at 88% 82%, rgba(25,25,112,.65), transparent 46%),
-          radial-gradient(circle at 55% 55%, rgba(173,255,47,.08), transparent 55%),
+          radial-gradient(circle at 12% 18%, rgba(173,255,47,.22), transparent 36%),
+          radial-gradient(circle at 82% 76%, rgba(25,25,112,.72), transparent 48%),
+          radial-gradient(circle at 68% 45%, rgba(173,255,47,.10), transparent 42%),
           linear-gradient(
             135deg,
-            #000000 0%,
-            #05070B 25%,
-            #0D1535 60%,
-            #191970 100%
+            #020305 0%,
+            #060912 32%,
+            #0D1535 66%,
+            #151854 100%
           );
       "
     ></div>
 
-    <!-- Green Light -->
+    <!-- Star of the Show Ambient Halo -->
     <div
-      class="absolute left-[2%] top-[5%] h-[900px] w-[900px] rounded-full blur-[240px]"
+      data-parallax
+      data-parallax-speed="65"
+      class="animate-glow-slow absolute right-[4%] top-[8%] h-[680px] w-[680px] rounded-full blur-[200px]"
       style="
         background:
         radial-gradient(
           circle,
-          rgba(173,255,47,.45) 0%,
-          rgba(173,255,47,.22) 35%,
-          rgba(173,255,47,.08) 65%,
-          transparent 82%
+          rgba(173,255,47,.26) 0%,
+          rgba(79,70,229,.18) 42%,
+          transparent 75%
         );
       "
     ></div>
 
-    <!-- Blue Light -->
+    <!-- Secondary Deep Anchor Glow -->
     <div
-      class="absolute right-[-10%] bottom-[-15%] h-[900px] w-[900px] rounded-full blur-[240px]"
+      data-parallax
+      data-parallax-speed="-55"
+      class="animate-glow-slow absolute left-[-8%] bottom-[-12%] h-[760px] w-[760px] rounded-full blur-[220px]"
       style="
         background:
         radial-gradient(
           circle,
-          rgba(25,25,112,.55) 0%,
-          rgba(25,25,112,.28) 45%,
-          transparent 80%
+          rgba(25,25,112,.45) 0%,
+          rgba(173,255,47,.06) 50%,
+          transparent 78%
         );
       "
     ></div>
 
-    <!-- Grid -->
+    <!-- Subtle Architectural Grid -->
     <div
-      class="absolute inset-0 opacity-[0.04]"
+      class="absolute inset-0 opacity-[0.035]"
       style="
         background-image:
-          linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px);
-        background-size:80px 80px;
+          linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+        background-size: 84px 84px;
       "
     ></div>
 
-    <!-- ROAS STUDIO -->
+    <!-- Star of the Show: Interactive 3D Growth Prism & Orbital Core -->
+    <canvas
+      id="hero-3d-canvas"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-95"
+    ></canvas>
+
+    <!-- ROAS STUDIO Watermark -->
     <div
+      aria-hidden="true"
+      data-parallax
+      data-parallax-speed="-85"
       class="pointer-events-none absolute inset-0 flex items-center justify-center"
     >
-      <h2
-        class="select-none whitespace-nowrap text-[11vw] font-black uppercase tracking-[-0.08em]
+      <span
+        class="font-display select-none whitespace-nowrap text-[11vw] font-extrabold uppercase tracking-[-0.06em]
                bg-gradient-to-r
-               from-[#ADFF2F]/25
-               via-white/12
-               to-[#191970]/30
+               from-[#ADFF2F]/16
+               via-white/[0.06]
+               to-indigo-400/18
                bg-clip-text
                text-transparent"
       >
         ROAS STUDIO
-      </h2>
+      </span>
     </div>
-
   </div>
 
-  <!-- ========================================================= -->
   <!-- CONTENT -->
-  <!-- ========================================================= -->
-
   <div
-    class="relative z-10 mx-auto flex w-full max-w-7xl flex-col lg:flex-row items-center justify-between px-6 pt-12 pb-20 lg:px-8 lg:pt-16 lg:pb-16"
+    class="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-12 px-6 pt-28 pb-20 lg:flex-row lg:gap-10 lg:px-8 lg:pt-36 lg:pb-24"
   >
-
-    <!-- LEFT (Text Card) -->
-    <div
-      class="relative z-20 w-full max-w-[620px] rounded-[36px]
-             border border-white/10
-             bg-slate-900/45
-             p-8
-             shadow-[0_40px_120px_rgba(0,0,0,.55)]
-             backdrop-blur-3xl
-             md:p-12"
-    >
-      <p
-        class="mb-8 text-xs font-semibold uppercase tracking-[0.45em] text-[#ADFF2F]/80"
-      >
-        DIGITAL GROWTH AGENCY
-      </p>
-
-      <h1
-        class="text-5xl font-semibold leading-[0.88] tracking-[-0.06em] md:text-7xl lg:text-[6.5rem]"
-      >
-        <div class="overflow-hidden">
-          <span class="hero-line block">Design.</span>
-        </div>
-        <div class="overflow-hidden">
-          <span class="hero-line block">Build.</span>
-        </div>
-        <div class="overflow-hidden">
-          <span class="hero-line block">Grow.</span>
-        </div>
-      </h1>
-
-      
-
+    <!-- LEFT (Cardless on Mobile, Frosted Glass Anchor Card on md+) -->
+    <div data-parallax data-parallax-speed="-20" class="w-full max-w-[610px] [perspective:1200px]">
       <div
-        id="hero-buttons"
-        class="mt-12 flex flex-wrap gap-4"
+        id="hero-card"
+        class="relative z-20 w-full p-0
+               md:rounded-[36px]
+               md:border md:border-white/12
+               md:bg-slate-950/55
+               md:p-10 lg:p-12
+               md:backdrop-blur-3xl
+               md:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_0_0_1px_rgba(255,255,255,0.04),0_32px_90px_rgba(0,0,0,0.55)]
+               [transform-style:preserve-3d]"
       >
-        <Button 
-          href="https://wa.me/919209951814?text=Hi%20ROAS%20STUDIO!%20I%20would%20like%20to%20discuss%20starting%20a%20project."
-          target="_blank"
-          rel="noopener noreferrer"
+        <!-- Visual Rhyme Corner Reticle (desktop card) -->
+        <span aria-hidden="true" class="pointer-events-none hidden md:flex absolute right-6 top-6 h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#ADFF2F]"></span>
+        </span>
+
+        <p
+          id="hero-eyebrow"
+          class="font-mono mb-6 inline-flex items-center gap-2.5 rounded-lg border border-[#ADFF2F]/30 bg-[#ADFF2F]/10 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.26em] text-[#ADFF2F]"
         >
-          Start Your Project
-        </Button>
-      </div>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#ADFF2F]"></span>
+          Digital Growth Agency
+        </p>
 
-      <div
-        id="hero-stats"
-        class="mt-16 grid grid-cols-2 gap-10 border-t border-white/10 pt-8"
-      >
-        <div>
-          <h3 class="text-3xl font-semibold text-[#ADFF2F]">
-            10+
-          </h3>
-          <p
-            id="hero-eyebrow"
-            class="mt-2 text-xs font-semibold uppercase tracking-[0.45em] text-white/70"
+        <h1
+          class="font-display text-5xl font-bold leading-[0.9] tracking-[-0.045em] text-white/92 sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+        >
+          <span class="block overflow-hidden">
+            <span class="hero-line block">Design.</span>
+          </span>
+          <span class="block overflow-hidden">
+            <span class="hero-line block">Build.</span>
+          </span>
+          <span class="block overflow-hidden pb-2">
+            <span class="hero-line font-editorial block text-[1.16em] text-[#ADFF2F]">
+              Grow.
+            </span>
+          </span>
+        </h1>
+
+        <p
+          id="hero-description"
+          class="mt-5 max-w-lg text-base leading-7 text-white/70 sm:text-lg"
+        >
+          High-converting websites, performance ads, creator partnerships, and AI automation engineered for measurable scale.
+        </p>
+
+        <div
+          id="hero-buttons"
+          class="mt-9 flex flex-wrap gap-3.5"
+        >
+          <Button
+            href="https://wa.me/919209951814?text=Hi%20ROAS%20STUDIO!%20I%20would%20like%20to%20discuss%20starting%20a%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="accent"
           >
-            Projects Delivered
-          </p>
+            Start Your Project
+          </Button>
+
+          <Button
+            href="/work"
+            variant="glass"
+          >
+            View Our Work
+          </Button>
         </div>
 
-        <div>
-          <h3 class="text-3xl font-semibold text-[#ADFF2F]">
-            &lt;24h
-          </h3>
-          <p class="mt-2 text-xs font-semibold uppercase tracking-[0.45em] text-white/70">
-            Avg Response
-          </p>
+        <div
+          id="hero-stats"
+          class="mt-11 grid grid-cols-2 gap-8 border-t border-white/10 pt-7"
+        >
+          <div>
+            <h3 class="font-mono text-2xl font-semibold tracking-tight text-[#ADFF2F] sm:text-3xl">
+              10+
+            </h3>
+            <p class="font-mono mt-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/50">
+              Projects Delivered
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-mono text-2xl font-semibold tracking-tight text-[#ADFF2F] sm:text-3xl">
+              &lt;24h
+            </h3>
+            <p class="font-mono mt-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/50">
+              Avg Response
+            </p>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT: IMAGES / VIDEO -->
-    <div class="absolute inset-y-0 right-0 z-30 w-[180px] pointer-events-none sm:w-[240px] lg:pointer-events-auto lg:relative lg:h-[500px] lg:w-[440px] lg:shrink-0 lg:z-10">
-
-      <!-- Compact Floating Video (Changed right-2 to right-8 to push it left) -->
+    <!-- RIGHT: STAR OF THE SHOW — 3D GROWTH PRISM & PRECISION STAGE -->
+    <div
+      data-parallax
+      data-parallax-speed="34"
+      class="relative z-10 w-full max-w-[460px] [perspective:1200px] lg:h-[520px] lg:w-[460px] lg:shrink-0"
+    >
       <div
-        id="hero-mobile"
-        class="absolute top-[140px] right-8 w-[90px] sm:top-[160px] sm:right-10 sm:w-[110px] lg:top-auto lg:bottom-0 lg:right-4 lg:w-[140px] overflow-hidden rounded-[12px] lg:rounded-[22px] border border-white/15 bg-neutral-900 shadow-2xl transition-all duration-500"
+        id="hero-3d-stage"
+        class="relative flex w-full items-center justify-center gap-4 [transform-style:preserve-3d] lg:h-full"
       >
-        <video
-          src="/videos/social-media.mp4"
-          autoplay
-          loop
-          muted
-          playsinline
-          class="h-full w-full object-cover"
-        ></video>
+        <!-- Back Precision Reticle Frame (Visual Rhyme of roas.svg) -->
+        <div
+          id="hero-depth-frame"
+          aria-hidden="true"
+          class="glass-obsidian pointer-events-none hidden lg:block lg:absolute lg:right-3 lg:top-8 lg:h-[365px] lg:w-[345px] lg:rounded-[28px] lg:border lg:border-[#ADFF2F]/25 lg:bg-gradient-to-br lg:from-white/[0.05] lg:to-indigo-500/[0.08] lg:backdrop-blur-md lg:[transform:translateZ(-32px)]"
+        >
+          <div class="absolute inset-4 rounded-[20px] border border-dashed border-white/12"></div>
+        </div>
+
+        <!-- Mid Layer: Studio Visual -->
+        <div
+          data-parallax
+          data-parallax-speed="-16"
+          class="w-[62%] lg:absolute lg:right-0 lg:top-4 lg:w-[325px] lg:[transform:translateZ(26px)]"
+        >
+          <img
+            id="hero-dashboard"
+            src="/images/camera.webp"
+            alt="Content production and brand studio"
+            width="900"
+            height="600"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full rounded-[20px] border border-white/20 object-cover shadow-[0_30px_80px_rgba(0,0,0,.65)] lg:rounded-[24px]"
+          />
+        </div>
+
+        <!-- Front Layer: Vertical Social Reel -->
+        <div
+          data-parallax
+          data-parallax-speed="26"
+          class="w-[34%] lg:absolute lg:bottom-3 lg:left-2 lg:w-[162px] lg:[transform:translateZ(68px)]"
+        >
+          <div
+            id="hero-mobile"
+            class="overflow-hidden rounded-[18px] border border-white/25 bg-neutral-900 shadow-[0_30px_80px_rgba(0,0,0,0.75)] lg:rounded-[22px]"
+          >
+            <video
+              src="/videos/social-media.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              class="aspect-[9/16] h-full w-full object-cover"
+            ></video>
+          </div>
+        </div>
+
+        <!-- Single Focal Telemetry Pill (Anchors the Star of the Show without clutter) -->
+        <div
+          class="hero-3d-chip glass-obsidian pointer-events-none hidden lg:flex lg:items-center lg:gap-3 lg:absolute lg:left-2 lg:top-10 lg:rounded-2xl lg:border lg:border-[#ADFF2F]/35 lg:bg-black/75 lg:px-4 lg:py-3 lg:backdrop-blur-xl lg:[transform:translateZ(95px)]"
+        >
+          <span class="flex h-6 w-6 items-center justify-center rounded-md border border-[#ADFF2F]/40 bg-[#ADFF2F]/10">
+            <span class="h-2 w-2 rounded-full bg-[#ADFF2F] shadow-[0_0_12px_#ADFF2F]"></span>
+          </span>
+          <div>
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-white/55">
+              Measured Impact
+            </p>
+            <p class="font-mono text-sm font-semibold text-white/92">
+              3.8x Avg ROAS
+            </p>
+          </div>
+        </div>
       </div>
-
-      <!-- Scaled-Down Image 1 (Changed top-[430px] to top-[510px] and -right-6 to -right-2 to push it down and slightly in) -->
-      <img
-        id="hero-dashboard"
-        src="/images/camera.webp"
-        alt="Website Design"
-        class="absolute top-[360px] -right-2 w-[160px] sm:top-[490px] sm:-right-4 sm:w-[200px] lg:top-0 lg:right-0 lg:w-[320px] rounded-[16px] lg:rounded-[22px] border border-white/10 shadow-[0_25px_75px_rgba(0,0,0,.6)] object-cover transition-all duration-500"
-      />
-
     </div>
-
   </div>
-
 </section>
 
-<script type="module">
+<script>
   import { initHeroAnimation } from "../../scripts/heroAnimation";
 
   initHeroAnimation();
+  document.addEventListener("astro:page-load", initHeroAnimation);
 </script>

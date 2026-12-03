@@ -1,12 +1,15 @@
 import { createLenis } from "../lib/lenis";
-import { initNavbar } from "./navbar";
-import { initHero } from "./hero";
+import { initScrollAnimations } from "./scrollAnimations";
 
 function init() {
   createLenis();
-  initNavbar();
-  initHero();
+  initScrollAnimations();
 }
 
-document.addEventListener("DOMContentLoaded", init);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+
 document.addEventListener("astro:page-load", init);

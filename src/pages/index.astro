@@ -1,23 +1,29 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/sections/Hero.astro";
+import LogoCloud from "../components/LogoCloud.tsx";
+import CreatorCarousel from "../components/influencers/CreatorCarousel.astro";
 import Services from "../components/sections/Services.astro";
 import Process from "../components/sections/Process.astro";
 import About from "../components/sections/about.astro";
+import FAQ from "../components/sections/FAQ.astro";
 import Contact from "../components/sections/Contact.astro";
 import Footer from "../components/sections/footer.astro";
-import CreatorCarousel from "../components/influencers/CreatorCarousel.astro";
-import LogoCloud from '../components/LogoCloud.tsx';
+import { getHomeSchemas } from "../lib/seo";
 ---
 
-<Layout title="Studio">
+<Layout
+  title="ROAS STUDIO | Digital Growth, Web Engineering & AI Agency"
+  description="ROAS STUDIO builds high-converting websites, performance ads, influencer marketing campaigns, and AI automation for ambitious brands."
+  schemas={getHomeSchemas()}
+>
   <Hero />
-   <LogoCloud client:load />
-   <CreatorCarousel />
-   <Services />
+  <LogoCloud client:load />
+  <CreatorCarousel />
+  <Services />
   <Process />
   <About />
- 
+  <FAQ />
   <Contact />
   <Footer />
 </Layout>

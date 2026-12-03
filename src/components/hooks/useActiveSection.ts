@@ -5,13 +5,26 @@ export function useActiveSection(isMenuOpen: boolean) {
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+
+    if (path === "/work") {
+      setActiveSection("work");
+      return;
+    }
+
+    if (path === "/influencer-marketing") {
+      setActiveSection("influencer-marketing");
+      return;
+    }
+
     const sections = siteConfig.navigation
       .map((item) => document.getElementById(item.id))
       .filter(Boolean) as HTMLElement[];
 
+    if (!sections.length) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
-        // Don't update the active section while the menu is open
         if (isMenuOpen) return;
 
         entries.forEach((entry) => {
@@ -21,7 +34,7 @@ export function useActiveSection(isMenuOpen: boolean) {
         });
       },
       {
-        threshold: 0.5,
+        threshold: 0.35,
         rootMargin: "-80px 0px -40% 0px",
       }
     );

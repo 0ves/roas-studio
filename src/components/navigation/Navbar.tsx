@@ -11,14 +11,12 @@ import { cn } from "../../lib/cn";
 import { useScroll } from "../hooks/useScroll";
 import { useActiveSection } from "../hooks/useActiveSection";
 
-// ⚠️ We'll implement this next
-// import { lenis } from "../../lib/lenis";
-
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { isScrolled } = useScroll();
   const activeSection = useActiveSection(isMenuOpen);
+  const isDarkHeader = !isScrolled && !isMenuOpen;
 
   const toggleMenu = () => {
     setIsMenuOpen((prev) => !prev);
@@ -29,8 +27,6 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    // Temporary scroll lock.
-    // We'll replace this with lenis.stop() in the next step.
     document.documentElement.style.overflow = isMenuOpen ? "hidden" : "";
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
 
@@ -42,32 +38,34 @@ export default function Navbar() {
 
   return (
     <header
-  className={cn(
-    "fixed inset-x-0 top-0 z-50 transition-all duration-10 ease-out",
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out",
+        isMenuOpen
+          ? "bg-white border-b border-neutral-200 shadow-sm"
+          : isScrolled
+          ? "bg-white/85 border-b border-neutral-200/80 shadow-sm backdrop-blur-xl"
+          : "bg-black/25 border-b border-white/10 backdrop-blur-md"
+      )}
+    >
+      <nav className="mx-auto grid h-20 max-w-[1320px] grid-cols-[1fr_auto_auto] items-center gap-6 px-6 lg:gap-10 lg:px-10">
+        <Logo isDarkHeader={isDarkHeader} />
 
-    isMenuOpen
-      ? "bg-white border-b border-neutral-200 shadow-sm"
-      : isScrolled
-      ? "bg-white/80 border-b border-neutral-200/80 shadow-sm backdrop-blur-xl"
-      : "bg-transparent"
-  )}
->
-      <nav className="mx-auto grid h-20 max-w-[1320px] grid-cols-[1fr_auto_auto] items-center gap-10 px-6 lg:px-10">
-        <Logo />
+        <DesktopNav activeSection={activeSection} isDarkHeader={isDarkHeader} />
 
-        <DesktopNav activeSection={activeSection} />
-
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
           <div className="hidden lg:block">
             <CTAButton
               href={siteConfig.cta.href}
               label={siteConfig.cta.label}
+              isDarkHeader={isDarkHeader}
             />
           </div>
 
-          <div className="ml-1 lg:ml-0">
-            <MenuButton isOpen={isMenuOpen} onToggle={toggleMenu} />
-          </div>
+          <MenuButton
+            isOpen={isMenuOpen}
+            onToggle={toggleMenu}
+            isDarkHeader={isDarkHeader}
+          />
         </div>
       </nav>
 

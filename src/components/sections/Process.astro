@@ -29,62 +29,52 @@ const steps = [
 ];
 ---
 
-<!-- APPLIED BALANCED TOP PADDING: changed py-12 lg:py-16 to pt-6 pb-12 lg:pt-8 lg:pb-16 -->
-<section id="process" class="relative overflow-hidden pt-6 pb-12 lg:pt-8 lg:pb-16">
-
-  <!-- Background Grid -->
+<section id="process" class="bg-grain-light relative overflow-hidden py-16 lg:py-24">
   <div
     aria-hidden="true"
-    class="absolute inset-0 -z-20 bg-[linear-gradient(to_right,#f3f4f6_1px,transparent_1px),linear-gradient(to_bottom,#f3f4f6_1px,transparent_1px)] bg-[size:72px_72px] opacity-20"
+    class="absolute inset-0 -z-20 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:72px_72px] opacity-25"
   />
 
-  <Container>
+  <Container class="relative z-10">
     <div class="max-w-3xl">
-      <!-- REDUCED: mb-5 to mb-3 -->
-      <p class="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-neutral-500">
+      <p data-reveal class="font-mono mb-3 inline-flex items-center gap-2 rounded-lg border border-neutral-950/12 bg-white px-3 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-neutral-950/65">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#77b300]"></span>
         Our Process
       </p>
 
-      <!-- REDUCED: text sizes scaled down by 1 notch -->
-      <h2 class="text-3xl font-semibold tracking-[-0.04em] leading-tight md:text-4xl lg:text-5xl">
-        Simple, transparent and built around collaboration.
+      <h2 data-reveal class="font-display text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-neutral-950/90 md:text-4xl lg:text-5xl">
+        Simple, transparent and built around <span class="font-editorial text-[1.12em]">collaboration.</span>
       </h2>
 
-      <!-- REDUCED: mt-8 to mt-4, text-lg to text-base, leading-8 to leading-7 -->
-      <p class="mt-4 max-w-2xl text-base leading-7 text-neutral-600">
+      <p data-reveal class="mt-4 max-w-2xl text-base leading-7 text-neutral-950/60">
         Every successful project follows a structured process designed to
         reduce uncertainty, improve communication and deliver better results.
       </p>
     </div>
 
-    <!-- REDUCED: mt-24 to mt-10 -->
-    <div class="mt-10 border-t border-neutral-200">
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {
         steps.map((step) => (
           <div
-            /* REDUCED: gap-10 to gap-6, py-12 to py-6, grid-cols-[120px_1fr] to grid-cols-[80px_1fr] */
-            class="group relative grid gap-6 border-b border-neutral-200 py-6 transition-all duration-300 hover:bg-neutral-50/60 md:grid-cols-[80px_1fr]"
+            data-reveal
+            class="tactile-surface group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-neutral-950/10 bg-white p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-neutral-950/20 hover:shadow-xl"
           >
-            <div
-              class="absolute left-0 top-0 h-full w-px origin-top scale-y-0 bg-neutral-900 transition-transform duration-700 ease-out group-hover:scale-y-100"
-            />
-
-            <span class="text-sm font-semibold tracking-[0.25em] text-neutral-400 transition-colors duration-300 group-hover:text-neutral-900">
-              {step.number}
-            </span>
+            <div class="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-neutral-950 transition-transform duration-500 ease-out group-hover:scale-x-100" />
 
             <div>
-              <!-- REDUCED: text-3xl to text-xl md:text-2xl -->
-              <h3
-                class="text-xl md:text-2xl font-semibold tracking-tight transition-all duration-300 group-hover:translate-x-3"
-              >
+              <div class="flex items-center justify-between">
+                <span class="font-mono inline-flex rounded-lg border border-neutral-950/10 bg-neutral-950/[0.04] px-3 py-1 text-xs font-semibold tracking-[0.18em] text-neutral-950/70 transition-colors duration-300 group-hover:bg-neutral-950 group-hover:text-[#ADFF2F]">
+                  {step.number}
+                </span>
+
+                <span class="h-2 w-2 rounded-full bg-neutral-950/15 transition-colors duration-300 group-hover:bg-[#77b300]" />
+              </div>
+
+              <h3 class="font-display mt-6 text-xl font-semibold tracking-tight text-neutral-950/90">
                 {step.title}
               </h3>
 
-              <!-- REDUCED: mt-4 to mt-1.5, leading-8 to leading-6, added text-sm -->
-              <p
-                class="mt-1.5 max-w-2xl text-sm leading-6 text-neutral-500 transition-colors duration-300 group-hover:text-neutral-700"
-              >
+              <p class="mt-3 text-sm leading-6 text-neutral-950/60">
                 {step.description}
               </p>
             </div>

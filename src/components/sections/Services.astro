@@ -35,100 +35,86 @@ const services = [
 ];
 ---
 
-<!-- ADDED A LITTLE BIT OF SPACE: pt-6 lg:pt-8 instead of the extremely tight pt-2 lg:pt-4 -->
-<section id="services" class="relative overflow-hidden pt-6 pb-12 lg:pt-8 lg:pb-16">
-
-  <!-- Background Grid -->
+<section id="services" class="bg-grain-light relative overflow-hidden py-16 lg:py-24">
   <div
     aria-hidden="true"
-    class="absolute inset-0 -z-30 bg-[linear-gradient(to_right,#f3f4f6_1px,transparent_1px),linear-gradient(to_bottom,#f3f4f6_1px,transparent_1px)] bg-[size:72px_72px] opacity-50"
+    class="absolute inset-0 -z-30 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:72px_72px] opacity-35"
   />
 
-  <!-- Blue Glow -->
   <div
     aria-hidden="true"
     class="absolute -right-56 top-0 -z-20 h-[650px] w-[650px] rounded-full bg-blue-500/5 blur-[140px]"
   />
 
-  <!-- Secondary Glow -->
   <div
     aria-hidden="true"
     class="absolute -left-56 bottom-0 -z-20 h-[500px] w-[500px] rounded-full bg-violet-500/5 blur-[120px]"
   />
 
-  <!-- NUDGED TEXT DOWN SLIGHTLY: top-4 md:top-6 to match the new top padding -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute left-1/2 top-4 md:top-6 -z-10 -translate-x-1/2 select-none whitespace-nowrap text-[7rem] font-bold uppercase tracking-[-0.08em] text-neutral-900/[0.03] md:text-[10rem]"
+    data-parallax
+    data-parallax-speed="-65"
+    class="font-display pointer-events-none absolute left-1/2 top-4 md:top-6 -z-10 -translate-x-1/2 select-none whitespace-nowrap text-[6rem] font-extrabold uppercase tracking-[-0.06em] text-neutral-950/[0.03] md:text-[10rem]"
   >
     SERVICES
   </div>
 
-  <!-- Fade -->
-  <div
-    aria-hidden="true"
-    class="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent via-white/20 to-white"
-  />
-
-  <Container>
+  <Container class="relative z-10">
     <div class="relative max-w-3xl">
-      <!-- REDUCED: mb-5 to mb-3 -->
-      <p class="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-neutral-500">
+      <p data-reveal class="font-mono mb-3 inline-flex items-center gap-2 rounded-lg border border-neutral-950/12 bg-white px-3 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-neutral-950/65">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#77b300]"></span>
         Our Services
       </p>
 
-      <!-- REDUCED: text sizes scaled down by 1 notch -->
-      <h2 class="text-3xl font-semibold leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
-        Growth-focused marketing to scale your brand.
+      <h2 data-reveal class="font-display text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-neutral-950/90 md:text-4xl lg:text-5xl">
+        Growth-focused marketing to <span class="font-editorial text-[1.14em]">scale</span> your brand.
       </h2>
 
-      <!-- REDUCED: mt-8 to mt-4, text-lg to text-base -->
-      <p class="mt-4 max-w-2xl text-base leading-7 text-neutral-600">
+      <p data-reveal class="mt-4 max-w-2xl text-base leading-7 text-neutral-950/60">
         From Meta ads and influencer outreach to scripting, shooting, and daily page management, we handle the entire pipeline to drive real business growth.
       </p>
     </div>
 
-    <!-- REDUCED: mt-20 to mt-10 -->
-    <div class="relative mt-10 border-t border-neutral-200">
+    <div class="relative mt-12 border-t border-neutral-950/10">
       {
         services.map((service) => (
           <a
+            data-reveal
             href="#contact"
-            /* REDUCED: gap-10 to gap-6, py-10 to py-6 */
-            class="group relative grid cursor-pointer gap-6 border-b border-neutral-200 py-6 transition-all duration-300 hover:bg-white/60 md:grid-cols-[60px_1fr_auto]"
+            class="group relative grid cursor-pointer gap-6 border-b border-neutral-950/10 px-3 py-7 transition-all duration-300 hover:bg-white/80 md:grid-cols-[72px_1fr_auto] md:px-5"
           >
             <div
-              class="absolute left-0 top-0 h-full w-px origin-top scale-y-0 bg-neutral-900 transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
+              class="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-neutral-950 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
             />
 
-            <span class="text-sm font-medium text-neutral-400 transition-colors duration-300 group-hover:text-neutral-900">
-              {service.number}
+            <span class="font-mono text-xs font-semibold tabular-nums text-neutral-950/40 transition-colors duration-300 group-hover:text-neutral-950/85">
+              [{service.number}]
             </span>
 
             <div>
-              <!-- REDUCED: text-3xl to text-xl md:text-2xl -->
-              <h3 class="text-xl md:text-2xl font-semibold tracking-tight transition-all duration-300 group-hover:translate-x-3">
+              <h3 class="font-display text-xl font-semibold tracking-tight text-neutral-950/88 transition-transform duration-300 group-hover:translate-x-2 md:text-2xl">
                 {service.title}
               </h3>
 
-              <!-- REDUCED: mt-3 to mt-1.5, adjusted line height -->
-              <p class="mt-1.5 max-w-xl text-sm leading-6 text-neutral-500 transition-colors duration-300 group-hover:text-neutral-700">
+              <p class="mt-1.5 max-w-xl text-sm leading-6 text-neutral-950/58 transition-colors duration-300 group-hover:text-neutral-950/75">
                 {service.description}
               </p>
             </div>
 
-            <!-- Arrow Container -->
             <div class="flex items-center justify-start md:justify-end">
-              <svg
-                class="h-5 w-5 transition-all duration-300 group-hover:translate-x-3 group-hover:-translate-y-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M7 17L17 7" />
-                <path d="M8 7h9v9" />
-              </svg>
+              <span class="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-950/12 bg-white text-neutral-950/75 transition-all duration-300 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-[#ADFF2F]">
+                <svg
+                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h9v9" />
+                </svg>
+              </span>
             </div>
           </a>
         ))

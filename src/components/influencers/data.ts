@@ -3,8 +3,10 @@ export interface Creator {
   name: string;
   username: string;
   niche: string;
-  reach ? : string;
-  followers ? : string;
+  category: "Fashion & Beauty" | "Lifestyle & Food" | "Entertainment & Music" | "Fitness & Tech";
+  reach?: string;
+  followers?: string;
+  verified?: boolean;
   image: string;
 }
 
@@ -14,15 +16,26 @@ export const creators: Creator[] = [
     name: "Divya Praharaj",
     username: "@divyapraharaj",
     niche: "Lifestyle & Brand Collaborations",
+    category: "Lifestyle & Food",
     reach: "6.5M",
     image: "/images/divya.webp",
   },
-  
+  {
+    id: 19,
+    name: "Aisha Khan",
+    username: "@yourlittlehijabi",
+    niche: "Modest Fashion, Beauty & Bridal",
+    category: "Fashion & Beauty",
+    followers: "26.2K",
+    verified: true,
+    image: "/images/yourlittlehijabi.webp",
+  },
   {
     id: 2,
     name: "Shahid",
     username: "@Iamshahid07_",
     niche: "Content Creator",
+    category: "Entertainment & Music",
     reach: "17.5M",
     image: "/images/shahid.webp",
   },
@@ -31,15 +44,16 @@ export const creators: Creator[] = [
     name: "Asad Nadaf",
     username: "@asadliftzz",
     niche: "Fitness Content Creator",
+    category: "Fitness & Tech",
     reach: "4.4M",
     image: "/images/asad1.webp",
   },
-  
   {
     id: 3,
     name: "Atharva Tapasvi",
     username: "@atharva.tapasvi",
     niche: "Content Creator",
+    category: "Lifestyle & Food",
     reach: "1.4M",
     image: "/images/atharva.webp",
   },
@@ -48,15 +62,16 @@ export const creators: Creator[] = [
     name: "Priyansh",
     username: "@prayz_music",
     niche: "Music & Digital Marketing",
+    category: "Entertainment & Music",
     reach: "13.5M",
     image: "/images/priyansh.webp",
   },
-  
   {
     id: 6,
     name: "Arya Chavan",
     username: "@ar4ya.core",
     niche: "Content Creator",
+    category: "Lifestyle & Food",
     reach: "2M",
     image: "/images/arya.webp",
   },
@@ -65,23 +80,26 @@ export const creators: Creator[] = [
     name: "Haya",
     username: "@haya_reads_books",
     niche: "Books, Fashion & Beauty",
-    reach : "4M",
+    category: "Fashion & Beauty",
+    reach: "4M",
     image: "/images/haya.webp",
   },
-   {
+  {
     id: 15,
     name: "Sahil",
     username: "@sahilstufff",
     niche: "Animation Content Creator",
+    category: "Fitness & Tech",
     followers: "76.2k",
-    image: "/images/sahil.jpg",
+    image: "/images/sahil.webp",
   },
   {
     id: 7,
     name: "Nikita Pharande",
     username: "@nikxita._",
     niche: "Food, Lifestyle & Fashion",
-    reach : "22M",
+    category: "Lifestyle & Food",
+    reach: "22M",
     image: "/images/nikita.webp",
   },
   {
@@ -89,7 +107,8 @@ export const creators: Creator[] = [
     name: "ᴀʀᴏɴᴀʟ",
     username: "@xr0an",
     niche: "Fashion, Food & Accessories",
-    reach : "1M",
+    category: "Fashion & Beauty",
+    reach: "1M",
     image: "/images/image8.webp",
   },
   {
@@ -97,7 +116,8 @@ export const creators: Creator[] = [
     name: "Saarthak Thorat",
     username: "@saarthakthorat11",
     niche: "Men's Fashion & Lifestyle",
-    reach : "2.1M",
+    category: "Fashion & Beauty",
+    reach: "2.1M",
     image: "/images/saarthak.webp",
   },
   {
@@ -105,7 +125,8 @@ export const creators: Creator[] = [
     name: "Anjali Patil",
     username: "@herdiaries.club",
     niche: "Lifestyle & Community",
-    reach : "73M",
+    category: "Lifestyle & Food",
+    reach: "73M",
     image: "/images/anjali.webp",
   },
   {
@@ -113,7 +134,8 @@ export const creators: Creator[] = [
     name: "Aadi Kavee",
     username: "@aadikavee",
     niche: "Events & Cafe Host",
-    reach : "1M",
+    category: "Entertainment & Music",
+    reach: "1M",
     image: "/images/aadi.webp",
   },
   {
@@ -121,6 +143,7 @@ export const creators: Creator[] = [
     name: "Ishikaa",
     username: "@_.itzishhh",
     niche: "Beauty & Fashion",
+    category: "Fashion & Beauty",
     reach: "14.5M",
     image: "/images/image13.webp",
   },
@@ -129,38 +152,44 @@ export const creators: Creator[] = [
     name: "Gungun Sajwar",
     username: "@its_gunnn",
     niche: "Content Creator",
-    reach : "4M",
+    category: "Lifestyle & Food",
+    reach: "4M",
     image: "/images/image15.webp",
   },
   {
-    id: 15,
+    id: 16,
     name: "Aniket Yadav",
     username: "@Mr.aniket_yadav.9",
     niche: "Content Creator",
+    category: "Entertainment & Music",
     reach: "N/A",
     image: "/images/image16.webp",
-  }, {
-    id: 16,
-    name: "Diksha Patil",
-    username: "@diksha.chronicles",
-    niche: "Lifestyle, Beauty & Auto", 
-    reach: "N/A", 
-    image: "/images/diksha_patil.webp",
   },
   {
     id: 17,
+    name: "Diksha Patil",
+    username: "@diksha.chronicles",
+    niche: "Lifestyle, Beauty & Auto",
+    category: "Fashion & Beauty",
+    reach: "N/A",
+    image: "/images/diksha_patil.webp",
+  },
+  {
+    id: 18,
     name: "Khan Kaunain",
     username: "@yuriii.ugc",
-    niche: "Food & Restaurant Reviews", 
+    niche: "Food & Restaurant Reviews",
+    category: "Lifestyle & Food",
     reach: "N/A",
     image: "/images/kaunain_khan.webp",
   },
   {
-    id: 18,
+    id: 20,
     name: "Gargi Harale",
     username: "@_gary_445",
     niche: "Modeling & Local Brands",
+    category: "Fashion & Beauty",
     reach: "N/A",
     image: "/images/gargi_harale.webp",
-  }
+  },
 ];

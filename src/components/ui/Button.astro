@@ -1,25 +1,32 @@
 ---
 interface Props {
   href?: string;
-  variant?: "primary" | "secondary";
+  target?: string;
+  rel?: string;
+  variant?: "primary" | "secondary" | "accent" | "glass";
   class?: string;
 }
 
 const {
   href,
+  target,
+  rel,
   variant = "primary",
   class: className = "",
 } = Astro.props;
 
 const baseClasses =
-  "button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2";
+  "button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2";
 
 const variants = {
   primary:
-    "bg-black !text-white hover:bg-neutral-800 focus:ring-black",
-
+    "bg-neutral-950 text-white hover:bg-neutral-800 focus:ring-neutral-950",
   secondary:
-    "border border-neutral-300 bg-white text-black hover:bg-neutral-100 focus:ring-neutral-400",
+    "border border-neutral-300 bg-white text-neutral-950 hover:bg-neutral-100 focus:ring-neutral-400",
+  accent:
+    "bg-[#ADFF2F] text-black hover:bg-[#9ae622] focus:ring-[#ADFF2F]",
+  glass:
+    "border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 focus:ring-white/40",
 };
 
 const classes = `${baseClasses} ${variants[variant]} ${className}`;
@@ -27,7 +34,7 @@ const classes = `${baseClasses} ${variants[variant]} ${className}`;
 
 {
   href ? (
-    <a href={href} class={classes}>
+    <a href={href} target={target} rel={rel} class={classes}>
       <span><slot /></span>
 
       <svg

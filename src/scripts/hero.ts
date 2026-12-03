@@ -16,7 +16,7 @@ export function initHero() {
 
   // Split heading
   const split = new SplitType(title, {
-    types: "lines, words",
+    types: "lines,words",
   });
 
   gsap.set(bg, {

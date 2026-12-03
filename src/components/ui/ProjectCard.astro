@@ -22,13 +22,12 @@ const {
 ---
 
 <article
+  data-reveal
   class:list={[
-    "group items-center gap-20 py-24",
-    "grid lg:grid-cols-2",
+    "group grid items-center gap-12 border-b border-neutral-200/80 py-16 last:border-b-0 lg:grid-cols-2 lg:gap-16 lg:py-20",
     reverse && "lg:[&>*:first-child]:order-2 lg:[&>*:last-child]:order-1",
   ]}
 >
-
   <ProjectInfo
     number={project.number}
     title={project.title}
@@ -39,10 +38,12 @@ const {
     href={project.href}
   />
 
-  <BrowserMockup
-    image={project.image}
-    title={project.title}
-    url={project.url}
-  />
-
+  <div data-parallax data-parallax-speed={reverse ? "-24" : "24"}>
+    <BrowserMockup
+      image={project.image}
+      title={project.title}
+      url={project.url}
+      href={project.href}
+    />
+  </div>
 </article>

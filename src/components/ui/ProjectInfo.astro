@@ -21,65 +21,57 @@ const {
 ---
 
 <div class="flex h-full flex-col justify-center">
+  <div class="font-mono flex items-center gap-3">
+    <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-950/12 bg-white px-2.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-neutral-950/70">
+      <span class="h-1.5 w-1.5 rounded-full bg-[#77b300]"></span>
+      {number}
+    </span>
+    <span class="h-px w-8 bg-neutral-950/20"></span>
+    <span class="text-xs font-medium text-neutral-950/45">
+      {year}
+    </span>
+  </div>
 
-  <span
-    class="text-sm font-semibold tracking-[0.35em] uppercase text-neutral-400"
-  >
-    {number}
-  </span>
-
-  <h3
-    class="mt-6 text-4xl font-semibold tracking-[-0.04em] transition-all duration-500 group-hover:translate-x-2 lg:text-5xl"
-  >
+  <h3 class="font-display mt-5 text-3xl font-semibold tracking-[-0.035em] text-neutral-950/90 transition-transform duration-500 group-hover:translate-x-1.5 sm:text-4xl lg:text-[2.75rem]">
     {title}
   </h3>
 
-  <p class="mt-5 text-xl text-neutral-700">
+  <p class="font-mono mt-2.5 text-xs font-medium uppercase tracking-[0.2em] text-neutral-950/55">
     {category}
   </p>
 
-  <p class="mt-6 max-w-xl leading-8 text-neutral-500">
+  <p class="mt-5 max-w-xl text-base leading-7 text-neutral-950/65">
     {description}
   </p>
 
-  <div class="mt-8 flex flex-wrap gap-2">
-
+  <div class="mt-7 flex flex-wrap gap-2">
     {
-      tags.map(tag => (
-        <span
-          class="rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 transition-colors duration-300 group-hover:border-neutral-300"
-        >
+      tags.map((tag) => (
+        <span class="font-mono rounded-lg border border-neutral-950/10 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-950/65 transition-colors duration-300 group-hover:border-neutral-950/25">
           {tag}
         </span>
       ))
     }
-
   </div>
 
-  <div class="mt-10 flex items-center gap-4">
-
-    <span class="text-sm text-neutral-400">
-      {year}
-    </span>
-
+  <div class="mt-9">
     <a
       href={href}
-      class="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:gap-3"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2.5 rounded-full bg-neutral-950 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:bg-neutral-800 hover:gap-3.5"
     >
-      View Case Study
-
+      <span>Visit Live Site</span>
       <svg
-        class="h-4 w-4"
+        class="h-4 w-4 text-[#ADFF2F]"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
       >
-        <path d="M7 17L17 7"/>
-        <path d="M8 7h9v9"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h9v9" />
       </svg>
     </a>
-
   </div>
-
 </div>

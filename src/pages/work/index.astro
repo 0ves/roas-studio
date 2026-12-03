@@ -1,21 +1,18 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Navbar from "../../components/navigation/Navbar";
 import WorkArchive from "../../components/sections/WorkArchive.astro";
 import Footer from "../../components/sections/footer.astro";
+import { getWorkSchemas } from "../../lib/seo";
 ---
 
 <Layout
-  title="Our Work | ROAS STUDIO"
-  description="Explore our portfolio of websites, digital marketing campaigns and AI solutions."
+  title="Our Work & Portfolio | ROAS STUDIO"
+  description="Explore ROAS STUDIO's portfolio including The Shoe Kicks, Jee Technologies, VMP Global Exim, and AG Production."
+  ogImage="/images/projects/shoekicks.webp"
+  ogImageAlt="ROAS STUDIO Portfolio — The Shoe Kicks, Jee Technologies, VMP Global Exim, AG Production"
+  keywords="ROAS STUDIO portfolio, web design case studies, The Shoe Kicks, Jee Technologies, VMP Global Exim, AG Production"
+  schemas={getWorkSchemas()}
 >
-
-  <Navbar client:idle />
-
-  <main>
-    <WorkArchive />
-  </main>
-
+  <WorkArchive />
   <Footer />
-
 </Layout>

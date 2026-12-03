@@ -6,55 +6,53 @@ import { projects } from "../../data/projects";
 
 <section
   id="work"
-  class="relative overflow-hidden py-24 lg:py-32"
+  class="bg-grain-light relative overflow-hidden py-20 lg:py-24"
 >
-
   <!-- Grid -->
-
   <div
-    class="absolute inset-0 -z-20 bg-[linear-gradient(to_right,#f3f4f6_1px,transparent_1px),linear-gradient(to_bottom,#f3f4f6_1px,transparent_1px)] bg-[size:72px_72px] opacity-30"
+    aria-hidden="true"
+    class="absolute inset-0 -z-20 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:72px_72px] opacity-35"
   />
 
-  <Container>
+  <Container class="relative z-10">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-3xl">
+        <p data-reveal class="font-mono mb-3 inline-flex items-center gap-2 rounded-lg border border-neutral-950/12 bg-white px-3 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-neutral-950/65">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#77b300]"></span>
+          Selected Work
+        </p>
 
-    <div class="max-w-3xl">
+        <h2 data-reveal class="font-display text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-neutral-950/90 md:text-4xl lg:text-5xl">
+          Work that drives <span class="font-editorial text-[1.12em]">growth,</span>
+          not just aesthetics.
+        </h2>
 
-      <p
-        class="mb-5 text-sm font-semibold uppercase tracking-[0.35em] text-neutral-500"
+        <p data-reveal class="mt-4 max-w-2xl text-base leading-7 text-neutral-950/60">
+          Every project is designed with one objective: creating measurable business value through thoughtful design, speed, and conversion engineering.
+        </p>
+      </div>
+
+      <a
+        data-reveal
+        href="/work"
+        class="font-mono group inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-neutral-950/15 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-neutral-950/85 transition-all duration-300 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
       >
-        Selected Work
-      </p>
-
-      <h2
-        class="text-4xl font-semibold leading-tight tracking-[-0.04em] md:text-5xl lg:text-6xl"
-      >
-       Work that drives growth,
-not just aesthetics.
-      </h2>
-
-      <p
-        class="mt-8 max-w-2xl text-lg leading-8 text-neutral-600"
-      >
-        Every project is designed with one objective:
-        creating measurable business value through thoughtful
-        design and engineering.
-      </p>
-
+        <span>Explore Our Work</span>
+        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+        </svg>
+      </a>
     </div>
 
-  <div class="mt-24">
-
-  {
-    projects.map((project, index) => (
-      <ProjectCard
-        {...project}
-        reverse={index % 2 !== 0}
-      />
-    ))
-  }
-
-</div>
-
+    <div class="mt-10 border-t border-neutral-950/10">
+      {
+        projects.map((project, index) => (
+          <ProjectCard
+            {...project}
+            reverse={index % 2 !== 0}
+          />
+        ))
+      }
+    </div>
   </Container>
-
 </section>

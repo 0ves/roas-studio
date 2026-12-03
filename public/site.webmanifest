@@ -1,0 +1,21 @@
+{
+  "name": "ROAS STUDIO",
+  "short_name": "ROAS STUDIO",
+  "description": "High-converting websites, performance marketing, influencer campaigns, and AI automation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/roas.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -2,45 +2,47 @@
 import Container from "../ui/Container.astro";
 ---
 
-<!-- MINIMIZED TOP PADDING: changed py-16 sm:py-20 lg:py-24 to pt-6 pb-16 lg:pt-8 lg:pb-20 -->
 <section
   id="contact"
-  class="relative overflow-hidden pt-6 pb-16 lg:pt-8 lg:pb-20"
+  class="bg-grain-light relative overflow-hidden py-16 lg:py-24"
 >
-  <!-- Background Grid -->
   <div
-    class="absolute inset-0 -z-20 bg-[linear-gradient(to_right,#f3f4f6_1px,transparent_1px),linear-gradient(to_bottom,#f3f4f6_1px,transparent_1px)] bg-[size:64px_64px] opacity-20"
+    aria-hidden="true"
+    class="absolute inset-0 -z-20 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:64px_64px] opacity-25"
   />
 
-  <!-- Glow -->
   <div
+    aria-hidden="true"
     class="absolute right-0 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-blue-500/5 blur-[110px]"
   />
 
-  <Container>
+  <Container class="relative z-10">
     <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
 
       <!-- LEFT -->
       <div>
-
         <p
-          class="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500"
+          data-reveal
+          class="font-mono mb-4 inline-flex items-center gap-2 rounded-lg border border-neutral-950/12 bg-white px-3 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-neutral-950/65"
         >
+          <span class="h-1.5 w-1.5 rounded-full bg-[#77b300]"></span>
           Contact
         </p>
 
         <h2
-          class="text-3xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-4xl md:text-5xl"
+          data-reveal
+          class="font-display text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-neutral-950/90 sm:text-4xl md:text-5xl"
         >
           Ready to Build
           <br />
           Something
           <br />
-          Exceptional?
+          <span class="font-editorial text-[1.12em]">Exceptional?</span>
         </h2>
 
         <p
-          class="mt-6 max-w-md text-base leading-7 text-neutral-600 sm:text-lg sm:leading-8"
+          data-reveal
+          class="mt-6 max-w-md text-base leading-7 text-neutral-950/62 sm:text-lg sm:leading-8"
         >
           Whether you need a modern website, digital marketing,
           AI automation or a complete digital strategy,
@@ -48,172 +50,201 @@ import Container from "../ui/Container.astro";
         </p>
 
         <!-- Stats -->
-        <div class="mt-9 grid grid-cols-2 gap-x-6 gap-y-7">
-
+        <div data-reveal class="mt-9 grid grid-cols-2 gap-x-6 gap-y-7">
           <div>
-            <h3 class="text-3xl font-semibold tracking-tight">
+            <h3 class="font-mono text-2xl font-semibold tracking-tight text-neutral-950/90 sm:text-3xl">
               10+
             </h3>
-            <p class="mt-1 text-sm text-neutral-500">
+            <p class="mt-1 text-sm text-neutral-950/55">
               Projects Delivered
             </p>
           </div>
 
           <div>
-            <h3 class="text-3xl font-semibold tracking-tight">
+            <h3 class="font-mono text-2xl font-semibold tracking-tight text-neutral-950/90 sm:text-3xl">
               24h
             </h3>
-            <p class="mt-1 text-sm text-neutral-500">
+            <p class="mt-1 text-sm text-neutral-950/55">
               Average Response
             </p>
           </div>
 
           <div>
-            <h3 class="text-3xl font-semibold tracking-tight">
+            <h3 class="font-mono text-2xl font-semibold tracking-tight text-neutral-950/90 sm:text-3xl">
               5+
             </h3>
-            <p class="mt-1 text-sm text-neutral-500">
+            <p class="mt-1 text-sm text-neutral-950/55">
               Industries Served
             </p>
           </div>
 
           <div>
-            <h3 class="text-3xl font-semibold tracking-tight">
+            <h3 class="font-mono text-2xl font-semibold tracking-tight text-neutral-950/90 sm:text-3xl">
               100%
             </h3>
-            <p class="mt-1 text-sm text-neutral-500">
+            <p class="mt-1 text-sm text-neutral-950/55">
               Tailored Solutions
             </p>
           </div>
-
         </div>
 
         <!-- Contact Info -->
         <div
-          class="mt-12 space-y-6 border-t border-neutral-200 pt-8"
+          data-reveal
+          class="mt-12 space-y-5 border-t border-neutral-950/10 pt-8"
         >
-
           <div>
-            <p
-              class="text-[11px] uppercase tracking-[0.2em] text-neutral-400"
-            >
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-950/45">
               Email
             </p>
-
-            <p class="mt-1.5 text-base font-medium">
+            <a href="mailto:ovesnadaf@gmail.com" class="mt-1 inline-block text-base font-medium text-neutral-950/85 hover:underline">
               ovesnadaf@gmail.com
-            </p>
+            </a>
           </div>
 
           <div>
-            <p
-              class="text-[11px] uppercase tracking-[0.2em] text-neutral-400"
-            >
-              Phone
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-950/45">
+              Phone / WhatsApp
             </p>
-
-            <p class="mt-1.5 text-base font-medium">
+            <a href="tel:+919209951814" class="mt-1 inline-block text-base font-medium text-neutral-950/85 hover:underline">
               +91 92099 51814
-            </p>
+            </a>
           </div>
 
           <div>
-            <p
-              class="text-[11px] uppercase tracking-[0.2em] text-neutral-400"
-            >
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-950/45">
               Location
             </p>
-
-            <p class="mt-1.5 text-base font-medium">
+            <p class="mt-1 text-base font-medium text-neutral-950/85">
               Pune City, India
             </p>
           </div>
-
         </div>
-
       </div>
 
       <!-- FORM -->
       <div
-        class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-lg sm:rounded-3xl sm:p-8"
+        data-reveal
+        class="tactile-surface rounded-2xl border border-neutral-950/10 bg-white p-6 sm:rounded-3xl sm:p-8"
       >
-
-        <form class="space-y-4">
-
+        <form id="contact-form" class="space-y-4">
           <div class="grid gap-4 md:grid-cols-2">
-
             <input
+              name="name"
               type="text"
+              required
               placeholder="Your Name"
-              class="h-12 rounded-lg border border-neutral-200 px-4 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-900"
+              class="h-12 rounded-xl border border-neutral-950/12 px-4 text-sm text-neutral-950/85 outline-none transition placeholder:text-neutral-950/40 focus:border-neutral-950"
             />
 
             <input
+              name="company"
               type="text"
               placeholder="Company"
-              class="h-12 rounded-lg border border-neutral-200 px-4 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-900"
+              class="h-12 rounded-xl border border-neutral-950/12 px-4 text-sm text-neutral-950/85 outline-none transition placeholder:text-neutral-950/40 focus:border-neutral-950"
             />
-
           </div>
 
           <div class="grid gap-4 md:grid-cols-2">
-
             <input
+              name="email"
               type="email"
+              required
               placeholder="Email Address"
-              class="h-12 rounded-lg border border-neutral-200 px-4 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-900"
+              class="h-12 rounded-xl border border-neutral-950/12 px-4 text-sm text-neutral-950/85 outline-none transition placeholder:text-neutral-950/40 focus:border-neutral-950"
             />
 
             <input
+              name="phone"
               type="tel"
               placeholder="Phone Number"
-              class="h-12 rounded-lg border border-neutral-200 px-4 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-900"
+              class="h-12 rounded-xl border border-neutral-950/12 px-4 text-sm text-neutral-950/85 outline-none transition placeholder:text-neutral-950/40 focus:border-neutral-950"
             />
-
           </div>
 
           <div class="grid gap-4 md:grid-cols-2">
-
             <select
-              class="h-12 rounded-lg border border-neutral-200 px-4 text-sm text-neutral-600 outline-none"
+              name="service"
+              class="h-12 rounded-xl border border-neutral-950/12 bg-white px-4 text-sm text-neutral-950/70 outline-none transition focus:border-neutral-950"
             >
-              <option>Service Needed</option>
-              <option>Web Design</option>
-              <option>Web Development</option>
-              <option>Digital Marketing</option>
+              <option value="">Service Needed</option>
+              <option>Web Design & Development</option>
+              <option>Performance Marketing & Meta Ads</option>
+              <option>Influencer Marketing</option>
+              <option>Content Production</option>
               <option>AI Automation</option>
               <option>Consultation</option>
             </select>
 
             <select
-              class="h-12 rounded-lg border border-neutral-200 px-4 text-sm text-neutral-600 outline-none"
+              name="budget"
+              class="h-12 rounded-xl border border-neutral-950/12 bg-white px-4 text-sm text-neutral-950/70 outline-none transition focus:border-neutral-950"
             >
-              <option>Project Budget</option>
+              <option value="">Project Budget</option>
               <option>Under ₹50K</option>
               <option>₹50K – ₹1L</option>
               <option>₹1L – ₹3L</option>
               <option>₹3L+</option>
             </select>
-
           </div>
 
           <textarea
+            name="message"
             rows="5"
+            required
             placeholder="Tell us about your project..."
-            class="w-full resize-none rounded-lg border border-neutral-200 p-4 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-900"
+            class="w-full resize-none rounded-xl border border-neutral-950/12 p-4 text-sm text-neutral-950/85 outline-none transition placeholder:text-neutral-950/40 focus:border-neutral-950"
           />
 
-          <button
-            type="submit"
-            class="inline-flex h-12 items-center justify-center rounded-full bg-neutral-900 px-7 text-sm font-medium text-white transition hover:bg-neutral-800"
-          >
-            Start Your Project →
-          </button>
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <button
+              type="submit"
+              class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-neutral-950 px-7 text-sm font-semibold text-white transition-all duration-300 hover:bg-neutral-800 hover:scale-[1.01]"
+            >
+              <span>Start Your Project</span>
+              <span class="text-[#ADFF2F]">↗</span>
+            </button>
 
+            <p id="contact-status" class="hidden text-sm font-medium text-emerald-700" role="status"></p>
+          </div>
         </form>
-
       </div>
-
     </div>
   </Container>
 </section>
+
+<script>
+  function initContactForm() {
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    const status = document.querySelector<HTMLElement>("#contact-status");
+    if (!form || !status) return;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const company = String(data.get("company") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const phone = String(data.get("phone") || "").trim();
+      const service = String(data.get("service") || "Project Inquiry").trim();
+      const budget = String(data.get("budget") || "Not specified").trim();
+      const message = String(data.get("message") || "").trim();
+
+      const text = [
+        `Hi ROAS STUDIO!`,
+        `Name: ${name}${company ? ` (${company})` : ""}`,
+        `Email: ${email}${phone ? ` | Phone: ${phone}` : ""}`,
+        `Service: ${service} | Budget: ${budget}`,
+        `Details: ${message}`,
+      ].join("\n");
+
+      const waUrl = `https://wa.me/919209951814?text=${encodeURIComponent(text)}`;
+      status.textContent = "Opening WhatsApp with your project brief...";
+      status.classList.remove("hidden");
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  initContactForm();
+  document.addEventListener("astro:page-load", initContactForm);
+</script>

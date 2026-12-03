@@ -3,52 +3,92 @@ interface Props {
   image: string;
   title: string;
   url?: string;
+  href?: string;
 }
 
 const {
   image,
   title,
-  url = "agencystudio.com",
+  url = "roasstudio.com",
+  href,
 } = Astro.props;
+
+const imageSmall = image.endsWith(".webp") ? image.replace(".webp", "-sm.webp") : image;
 ---
 
 <div
-  class="group overflow-hidden rounded-[28px] border border-neutral-200 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-[0_30px_80px_rgba(0,0,0,0.12)]"
+  class="tactile-surface group overflow-hidden rounded-[26px] border border-neutral-950/10 bg-white transition-all duration-500 hover:-translate-y-1.5 hover:border-neutral-950/20 hover:shadow-[0_32px_80px_rgba(0,0,0,0.12)]"
 >
-
   <!-- Browser Header -->
-
-  <div class="border-b border-neutral-200 bg-neutral-50">
-
-    <div class="flex items-center gap-2 px-5 pt-4">
-
-      <span class="h-3 w-3 rounded-full bg-red-400"></span>
-      <span class="h-3 w-3 rounded-full bg-yellow-400"></span>
-      <span class="h-3 w-3 rounded-full bg-green-400"></span>
-
+  <div class="flex items-center justify-between gap-3 border-b border-neutral-950/[0.08] bg-neutral-50/90 px-4 py-3 sm:px-5">
+    <div class="flex items-center gap-1.5 shrink-0">
+      <span class="h-2.5 w-2.5 rounded-full bg-red-400/90"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-amber-400/90"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/90"></span>
     </div>
 
-    <div class="px-5 py-3">
-
-      <div
-        class="flex h-10 items-center rounded-full border border-neutral-200 bg-white px-4 text-sm text-neutral-500"
-      >
-        {url}
-      </div>
-
+    <div
+      class="font-mono flex h-8 flex-1 items-center justify-center rounded-full border border-neutral-950/10 bg-white px-4 text-[11px] font-medium text-neutral-950/55 truncate"
+    >
+      <span class="truncate">{url}</span>
     </div>
 
+    {
+      href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${title} in a new tab`}
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-950/12 bg-white text-neutral-950/75 transition-all duration-300 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      ) : (
+        <div class="w-8 shrink-0" />
+      )
+    }
   </div>
 
-  <!-- Screenshot -->
-
- <div class="overflow-hidden bg-neutral-100 p-3">
-
-    <img
-  ...
-  class="aspect-[16/10] w-full rounded-xl object-cover transition-transform duration-700 group-hover:scale-[1.04]"
- />
-
+  <!-- Thumbnail Screenshot -->
+  <div class="relative overflow-hidden bg-neutral-100 p-2.5 sm:p-3">
+    {
+      href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${title}`}
+          class="relative block overflow-hidden rounded-xl"
+        >
+          <img
+            src={image}
+            srcset={`${imageSmall} 600w, ${image} 960w`}
+            sizes="(max-width: 1024px) 92vw, 588px"
+            alt={`${title} website thumbnail`}
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[16/10] w-full rounded-xl object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        </a>
+      ) : (
+        <img
+          src={image}
+          srcset={`${imageSmall} 600w, ${image} 960w`}
+          sizes="(max-width: 1024px) 92vw, 588px"
+          alt={`${title} website thumbnail`}
+          width="960"
+          height="600"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[16/10] w-full rounded-xl object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+      )
+    }
   </div>
-
 </div>

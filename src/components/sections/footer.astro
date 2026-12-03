@@ -2,48 +2,54 @@
 import Container from "../ui/Container.astro";
 ---
 
-<footer class="relative overflow-hidden border-t border-neutral-200 bg-neutral-950 text-white">
+<footer class="bg-grain-dark relative overflow-hidden border-t border-white/10 bg-neutral-950 text-white">
 
-  <!-- Background Glow -->
   <div
-    class="absolute left-1/2 top-0 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[140px]"
+    aria-hidden="true"
+    class="absolute left-1/2 top-0 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[#ADFF2F]/8 blur-[150px]"
   />
 
   <!-- Large Background Text -->
   <div
+    aria-hidden="true"
+    data-parallax
+    data-parallax-speed="-60"
     class="pointer-events-none absolute inset-0 flex items-center justify-center select-none"
   >
-    <h2
-      class="text-[7rem] font-bold uppercase tracking-[-0.08em] text-white/5 md:text-[12rem] lg:text-[18rem]"
+    <span
+      class="font-display text-[6.5rem] font-extrabold uppercase tracking-[-0.06em] text-white/[0.03] md:text-[12rem] lg:text-[18rem]"
     >
-      AGENCY
-    </h2>
+      ROAS
+    </span>
   </div>
 
-  <Container>
+  <Container class="relative z-10">
 
     <!-- Top -->
     <div class="flex flex-col justify-between gap-16 py-20 lg:flex-row lg:gap-24">
 
       <!-- Left -->
       <div class="w-full max-w-xl">
-        <p class="text-sm font-semibold uppercase tracking-[0.35em] text-neutral-400">
-          ROAS studio
+        <p class="font-mono inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.28em] text-[#ADFF2F]">
+          <span class="relative flex h-5 w-5 items-center justify-center rounded-[5px] border border-white/25 bg-white/[0.05]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#ADFF2F]"></span>
+          </span>
+          ROAS STUDIO
         </p>
 
         <h2
-          class="mt-6 text-5xl font-semibold leading-tight tracking-[-0.05em]"
+          class="font-display mt-6 text-5xl font-bold leading-[0.98] tracking-[-0.045em] text-white/92"
         >
           Design.
           <br />
           Build.
           <br />
-          Grow.
+          <span class="font-editorial text-[1.14em] text-[#ADFF2F]">Grow.</span>
         </h2>
 
-        <p class="mt-8 text-lg leading-8 text-neutral-400">
+        <p class="mt-8 text-lg leading-8 text-white/60">
           We help ambitious businesses build modern digital experiences
-          through design, development, digital marketing and AI automation.
+          through design, development, influencer marketing and AI automation.
         </p>
       </div>
 
@@ -52,30 +58,39 @@ import Container from "../ui/Container.astro";
 
         <div class="min-w-max">
           <h3
-            class="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-neutral-500"
+            class="font-mono mb-5 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/42"
           >
             Navigation
           </h3>
 
-          <ul class="space-y-4">
-            <li><a href="#work" class="transition hover:text-blue-400">Work</a></li>
-            <li><a href="#services" class="transition hover:text-blue-400">Services</a></li>
-            <li><a href="#process" class="transition hover:text-blue-400">Process</a></li>
-            <li><a href="#about" class="transition hover:text-blue-400">About</a></li>
-            <li><a href="#contact" class="transition hover:text-blue-400">Contact</a></li>
+          <ul class="space-y-3.5 text-white/70">
+            <li><a href="/work" class="transition hover:text-[#ADFF2F]">Work</a></li>
+            <li><a href="/influencer-marketing" class="transition hover:text-[#ADFF2F]">Influencers</a></li>
+            <li><a href="/#services" class="transition hover:text-[#ADFF2F]">Services</a></li>
+            <li><a href="/#process" class="transition hover:text-[#ADFF2F]">Process</a></li>
+            <li><a href="/#about" class="transition hover:text-[#ADFF2F]">About</a></li>
+            <li><a href="/#contact" class="transition hover:text-[#ADFF2F]">Contact</a></li>
           </ul>
         </div>
 
         <div class="min-w-max">
           <h3
-            class="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-neutral-500"
+            class="font-mono mb-5 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/42"
           >
             Contact
           </h3>
 
-          <ul class="space-y-4 text-neutral-300">
-            <li>hello@agencystudio.com</li>
-            <li>+91 92099 51814</li>
+          <ul class="space-y-3.5 text-white/70">
+            <li>
+              <a href="mailto:ovesnadaf@gmail.com" class="transition hover:text-[#ADFF2F]">
+                ovesnadaf@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="tel:+919209951814" class="font-mono transition hover:text-[#ADFF2F]">
+                +91 92099 51814
+              </a>
+            </li>
             <li>Pune, Maharashtra</li>
           </ul>
         </div>
@@ -86,30 +101,32 @@ import Container from "../ui/Container.astro";
 
     <!-- Bottom -->
     <div
-      class="flex flex-col gap-6 border-t border-white/10 py-8 text-sm text-neutral-500 md:flex-row md:items-center md:justify-between"
+      class="font-mono flex flex-col gap-6 border-t border-white/10 py-8 text-xs text-white/42 md:flex-row md:items-center md:justify-between"
     >
       <p>
-        © 2026 ROAS studio. All rights reserved.
+        © 2026 ROAS STUDIO. All rights reserved.
       </p>
 
       <div class="flex gap-8">
         <a
-          href="#"
-          class="transition hover:text-white"
+          href="https://wa.me/919209951814"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition hover:text-[#ADFF2F]"
         >
-          LinkedIn
+          WhatsApp
         </a>
         <a
-          href="#"
-          class="transition hover:text-white"
+          href="/influencer-marketing"
+          class="transition hover:text-[#ADFF2F]"
         >
-          Instagram
+          Creators
         </a>
         <a
-          href="#"
-          class="transition hover:text-white"
+          href="/work"
+          class="transition hover:text-[#ADFF2F]"
         >
-          X
+          Portfolio
         </a>
       </div>
     </div>

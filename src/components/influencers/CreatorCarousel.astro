@@ -2,113 +2,115 @@
 import CreatorCard from "./CreatorCard.astro";
 import { creators } from "./data";
 
+interface Props {
+  showDirectoryLink?: boolean;
+}
+
+const { showDirectoryLink = true } = Astro.props;
 const carouselItems = [...creators, ...creators];
 ---
 
-<section class="relative overflow-hidden py-28">
+<section class="bg-grain-dark relative overflow-hidden py-24 lg:py-28">
 
   <!-- Background -->
   <div class="absolute inset-0 -z-10 overflow-hidden">
-
-    <!-- Main Gradient -->
     <div
       class="absolute inset-0"
       style="
         background:
-          radial-gradient(circle at 12% 18%, rgba(173,255,47,.25), transparent 35%),
-          radial-gradient(circle at 88% 82%, rgba(25,25,112,.65), transparent 45%),
+          radial-gradient(circle at 12% 18%, rgba(173,255,47,.20), transparent 36%),
+          radial-gradient(circle at 88% 82%, rgba(25,25,112,.68), transparent 46%),
           linear-gradient(
             135deg,
-            #000000 0%,
-            #05070B 25%,
-            #0D1535 60%,
-            #191970 100%
+            #020305 0%,
+            #060912 30%,
+            #0D1535 65%,
+            #151854 100%
           );
       "
     ></div>
 
-    <!-- Green Glow -->
     <div
-      class="absolute left-[5%] top-[10%] h-[700px] w-[700px] rounded-full blur-[180px]"
-      style="
-        background:
-        radial-gradient(
-          circle,
-          rgba(173,255,47,.30),
-          transparent 70%
-        );
-      "
+      data-parallax
+      data-parallax-speed="45"
+      class="animate-glow-slow absolute left-[5%] top-[10%] h-[680px] w-[680px] rounded-full blur-[180px]"
+      style="background: radial-gradient(circle, rgba(173,255,47,.24), transparent 70%);"
     ></div>
 
-    <!-- Blue Glow -->
     <div
-      class="absolute right-[0%] bottom-[0%] h-[800px] w-[800px] rounded-full blur-[220px]"
-      style="
-        background:
-        radial-gradient(
-          circle,
-          rgba(25,25,112,.45),
-          transparent 70%
-        );
-      "
+      data-parallax
+      data-parallax-speed="-45"
+      class="animate-glow-slow absolute right-[0%] bottom-[0%] h-[760px] w-[760px] rounded-full blur-[220px]"
+      style="background: radial-gradient(circle, rgba(25,25,112,.45), transparent 70%);"
     ></div>
 
-    <!-- Grid -->
     <div
-      class="absolute inset-0 opacity-[0.04]"
+      class="absolute inset-0 opacity-[0.035]"
       style="
         background-image:
-          linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px);
-        background-size:80px 80px;
+          linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+        background-size: 84px 84px;
       "
     ></div>
-
   </div>
 
   <!-- Content -->
+  <div class="relative z-10 mx-auto flex max-w-7xl flex-col gap-6 px-6 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+      <p data-reveal class="font-mono mb-4 inline-flex items-center gap-2 rounded-lg border border-[#ADFF2F]/30 bg-[#ADFF2F]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-[#ADFF2F]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#ADFF2F]"></span>
+        Creator Network
+      </p>
 
-  <div class="relative z-10 mx-auto max-w-7xl px-6">
+      <h2 data-reveal class="font-display max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-white/92 md:text-5xl lg:text-6xl">
+        Collaborate with creators your audience already
+        <span class="font-editorial text-[1.12em] text-[#ADFF2F]">trusts.</span>
+      </h2>
 
-    <p class="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-[#ADFF2F]">
-      Creator Network
-    </p>
+      <p data-reveal class="mt-6 max-w-2xl text-lg leading-8 text-white/65">
+        From fashion and lifestyle to technology and business,
+        we connect brands with creators who produce authentic,
+        high-performing campaigns.
+      </p>
+    </div>
 
-    <h2 class="max-w-3xl text-5xl font-semibold leading-tight text-white md:text-6xl">
-      Collaborate with creators your audience already trusts.
-    </h2>
-
-    <p class="mt-6 max-w-2xl text-lg leading-8 text-white/70">
-      From fashion and lifestyle to technology and business,
-      we connect brands with creators who produce authentic,
-      high-performing campaigns.
-    </p>
-
+    {
+      showDirectoryLink && (
+        <a
+          data-reveal
+          href="/influencer-marketing"
+          class="font-mono group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full border border-[#ADFF2F]/40 bg-[#ADFF2F]/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#ADFF2F] backdrop-blur-md transition-all duration-300 hover:bg-[#ADFF2F] hover:text-black"
+        >
+          <span>Explore All {creators.length} Creators</span>
+          <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      )
+    }
   </div>
 
   <!-- Carousel -->
+  <div class="relative z-10 mt-16 sm:mt-20">
+    <div class="pointer-events-none absolute inset-y-0 left-0 z-20 w-8 sm:w-20 bg-gradient-to-r from-[#03050a] to-transparent"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 sm:w-20 bg-gradient-to-l from-[#0b1332] to-transparent"></div>
 
-  <div class="relative mt-20">
-
-    <!-- FADES (SHADOWS) REMOVED FROM HERE -->
-
-    <div class="carousel-track flex w-max gap-8 px-6">
-
+    <div class="carousel-track flex w-max gap-6 sm:gap-8 px-6">
       {
         carouselItems.map((creator) => (
-          <CreatorCard creator={creator} />
+          <CreatorCard creator={creator} variant="carousel" />
         ))
       }
-
     </div>
-
   </div>
 
 </section>
 
 <style>
 .carousel-track {
-  animation: scrollCreators 35s linear infinite;
+  animation: scrollCreators 46s linear infinite;
+  will-change: transform;
 }
 
 .carousel-track:hover {
@@ -122,6 +124,14 @@ const carouselItems = [...creators, ...creators];
 
   to {
     transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
   }
 }
 </style>

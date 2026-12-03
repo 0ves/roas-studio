@@ -1,230 +1,153 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/syne";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/jetbrains-mono";
 @import "./variables.css";
 @import "./typography.css";
 @import "./utilities.css";
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne Variable", "Geist Variable", ui-sans-serif, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 }
 
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: "Geist Variable", sans-serif;
-  overflow-x: hidden;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-
-main {
-  padding-top: 82px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-/* ==========================================================
-   NAVBAR
-========================================================== */
-
-.navbar {
-  position: fixed;
-  inset: 0 0 auto 0;
-
-  z-index: 1000;
-
-  height: var(--navbar-height);
-
-  transition:
-    background 0.4s ease,
-    backdrop-filter 0.4s ease,
-    border-color 0.4s ease,
-    transform 0.4s ease;
-
-  background: transparent;
-
-  border-bottom: 1px solid transparent;
-}
-
-.navbar.scrolled {
-  background: rgba(250, 250, 250, 0.72);
-
-  backdrop-filter: blur(18px);
-
-  border-bottom-color: rgba(0, 0, 0, 0.08);
-}
-
-.nav-inner {
-  height: 100%;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-}
-
-.nav-right {
-  display: flex;
-
-  align-items: center;
-
-  gap: 3rem;
-}
-
-.nav-links {
-  display: flex;
-
-  align-items: center;
-
-  gap: 2.5rem;
-}
-.nav-link {
-  position: relative;
-
-  font-size: 0.95rem;
-
-  font-weight: 500;
-
-  letter-spacing: -0.02em;
-
-  color: #666;
-
-  transition: color 0.3s ease;
-}
-
-.nav-link:hover {
-  color: #111;
-}
-
-.nav-link::after {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  bottom: -8px;
-
-  width: 100%;
-  height: 2px;
-
-  background: #111;
-
-  transform: scaleX(0);
-
-  transform-origin: right;
-
-  transition: transform .35s ease;
-}
-
-.nav-link:hover::after {
-  transform: scaleX(1);
-
-  transform-origin: left;
-}
-.mobile-toggle {
-  width: 48px;
-
-  height: 48px;
-
-  display: none;
-
-  justify-content: center;
-
-  align-items: center;
-
-  background: transparent;
-
-  border: none;
-
-  cursor: pointer;
-
-  padding: 0;
-
-  position: relative;
-}
-
-.mobile-toggle span {
-  position: absolute;
-
-  width: 22px;
-
-  height: 2px;
-
-  background: #111;
-
-  transition: .35s ease;
-}
-
-.mobile-toggle span:first-child {
-  transform: translateY(-4px);
-}
-
-.mobile-toggle span:last-child {
-  transform: translateY(4px);
-}
-@media (max-width: 960px) {
-
-  .nav-links {
-    display: none;
+@layer base {
+  html {
+    scroll-padding-top: 88px;
   }
 
-  .nav-right .button {
-    display: none;
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .mobile-toggle {
-    display: flex;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
 
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
 }
+
 /* ===============================
-   BUTTON
+   TANGIBLE DEPTH & VISUAL RHYMES
 ================================= */
+
+@layer components {
+  /* Subtle fractal film grain for tactile material depth */
+  .bg-grain-dark,
+  .bg-grain-light {
+    position: relative;
+  }
+
+  .bg-grain-dark::after,
+  .bg-grain-light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .bg-grain-dark::after {
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+  }
+
+  .bg-grain-light::after {
+    opacity: 0.025;
+    mix-blend-mode: multiply;
+  }
+
+  /* Specular glass & tactile card rim highlights */
+  .glass-obsidian {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 32px 90px rgba(0, 0, 0, 0.55);
+  }
+
+  .tactile-surface {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 16px 48px rgba(15, 23, 42, 0.05);
+  }
+
+  /* Editorial serif italic contrast accent */
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* ===============================
+   AMBIENT MOTION & BUTTONS
+================================= */
+
+@keyframes glowBreath {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-glow-slow {
+  animation: glowBreath 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
 
 .button {
   position: relative;
-
   overflow: hidden;
-
   display: inline-flex;
-
   align-items: center;
-
-  gap: .75rem;
-
-  transition: all .35s ease;
+  gap: 0.75rem;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .button-arrow {
-
   transition:
-    transform .35s ease,
-    opacity .35s ease;
-
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
 }
 
 .button:hover .button-arrow {
+  transform: translate(3px, -3px);
+}
 
-  transform: translate(4px,-4px);
-
+@media (prefers-reduced-motion: reduce) {
+  .animate-glow-slow {
+    animation: none;
+  }
 }

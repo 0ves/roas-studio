@@ -4,13 +4,13 @@ import SplitType from 'split-type';
 
 const brands = [
   { name: 'Crocs', src: '/images/brands/crocs.svg' },
-  { name: 'LOreal', src: '/images/brands/LOreal.svg' },
-  { name: 'XPPen India', src: '/images/brands/xppen.jpeg' },
+  { name: 'LOreal', src: '/images/brands/LOreal.svg', invert: true },
+  { name: 'XPPen India', src: '/images/brands/xppen.webp' },
   { name: 'dominos', src: '/images/brands/dominos.svg' },
   { name: 'Dove Men', src: '/images/brands/dove.svg' },
   { name: 'Garnier', src: '/images/brands/garnier.svg' },
-  { name: 'Maybelline', src: '/images/brands/Maybelline.svg' },
-  { name: 'The Pant Project', src: '/images/brands/pant-project.jpeg' },
+  { name: 'Maybelline', src: '/images/brands/Maybelline.svg', invert: true },
+  { name: 'The Pant Project', src: '/images/brands/pant-project.webp', framed: true },
   { name: 'Myntra FWD', src: '/images/brands/myntra.svg' },
   { name: 'Aprillia Tuono 457', src: '/images/brands/aprilia.svg' },
 ];
@@ -28,6 +28,10 @@ export default function LogoCloud() {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const observer = new IntersectionObserver(
         ([entry]) => {
@@ -37,13 +41,18 @@ export default function LogoCloud() {
                 types: 'words,chars',
               });
 
-              gsap.from(text.chars, {
-                opacity: 0,
-                y: 12,
-                duration: 0.5,
-                stagger: 0.015,
-                ease: 'power3.out',
-              });
+              gsap.fromTo(
+                text.chars,
+                { opacity: 0, y: 12 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.5,
+                  stagger: 0.015,
+                  ease: 'power3.out',
+                  clearProps: 'transform,opacity',
+                }
+              );
             }
 
             observer.disconnect();
@@ -67,7 +76,8 @@ export default function LogoCloud() {
       ref={containerRef}
       className="
         py-12 sm:py-16
-        bg-white dark:bg-zinc-950
+        bg-white
+        border-b border-neutral-100
         flex flex-col
         gap-7 sm:gap-9
         overflow-hidden
@@ -80,14 +90,15 @@ export default function LogoCloud() {
           text-center
           text-sm sm:text-base
           font-semibold
-          text-zinc-900 dark:text-zinc-100
+          tracking-tight
+          text-zinc-900
           px-6
         "
         style={{
           clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)',
         }}
       >
-        Trusted by the world’s most innovative teams
+        Trusted by leading &amp; ambitious brands
       </h2>
 
       {/* Marquee */}
@@ -97,7 +108,7 @@ export default function LogoCloud() {
           flex flex-col
           gap-4 sm:gap-5
           w-full
-          bg-white dark:bg-zinc-950
+          bg-white
           py-2
         "
       >
@@ -109,7 +120,6 @@ export default function LogoCloud() {
             w-12 sm:w-24
             bg-gradient-to-r
             from-white to-transparent
-            dark:from-zinc-950
           "
         />
 
@@ -120,7 +130,6 @@ export default function LogoCloud() {
             w-12 sm:w-24
             bg-gradient-to-l
             from-white to-transparent
-            dark:from-zinc-950
           "
         />
 
@@ -196,7 +205,7 @@ export default function LogoCloud() {
 function LogoItem({
   brand,
 }: {
-  brand: { name: string; src: string };
+  brand: { name: string; src: string; invert?: boolean; framed?: boolean };
 }) {
   return (
     <div
@@ -212,15 +221,17 @@ function LogoItem({
       <img
         src={brand.src}
         alt={`${brand.name} logo`}
-        className="
+        className={`
           max-h-7 sm:max-h-8
           w-auto
           max-w-[110px] sm:max-w-[125px]
           object-contain
-          transition-transform
+          transition-all
           duration-300
           hover:scale-110
-        "
+          ${brand.invert ? 'invert opacity-85 hover:opacity-100' : ''}
+          ${brand.framed ? 'rounded-md px-1.5 py-0.5 bg-neutral-950 opacity-90 hover:opacity-100' : 'mix-blend-multiply opacity-80 hover:opacity-100'}
+        `}
       />
     </div>
   );
