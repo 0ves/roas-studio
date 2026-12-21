@@ -1,6 +1,7 @@
 ---
 import "../styles/globals.css";
 import Navbar from "../components/navigation/Navbar";
+import WhatsAppButton from "../components/ui/WhatsAppButton.astro";
 import { siteConfig } from "../data/site";
 import { getBaseSchemas } from "../lib/seo";
 
@@ -99,6 +100,8 @@ const jsonLd = {
     <main>
       <slot />
     </main>
+
+    <WhatsAppButton />
 
     <script>
       import "../scripts/main";
